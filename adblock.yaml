@@ -1,0 +1,38 @@
+# ==========================================
+# Clash Mi (iOS) 专属轻量去广告 & SideStore 覆写
+# ==========================================
+
+rule-providers:
+  AD:
+    type: http
+    behavior: domain
+    url: "https://raw.githubusercontent.com/earoftoast/clash-rules/main/AD.yaml"
+    path: ./rules/AD.yaml
+    interval: 86400
+
+  EasyListChina:
+    type: http
+    behavior: domain
+    url: "https://raw.githubusercontent.com/earoftoast/clash-rules/main/EasyListChina.yaml"
+    path: ./rules/EasyListChina.yaml
+    interval: 86400
+
+  ProgramAD:
+    type: http
+    behavior: domain
+    url: "https://raw.githubusercontent.com/earoftoast/clash-rules/main/ProgramAD.yaml"
+    path: ./rules/ProgramAD.yaml
+    interval: 86400
+
++rules:
+  # --- 1. SideStore 核心内网与防掉签规则（最高优先级） ---
+  - IP-CIDR,10.7.0.0/24,DIRECT,no-resolve
+  - DOMAIN-SUFFIX,sidestore.io,良心云
+  - DOMAIN-KEYWORD,sidestore,良心云
+  - DOMAIN,https://apple.com,DIRECT
+  - DOMAIN-SUFFIX,apple.com,良心云
+
+  # --- 2. 轻量级去广告规则（适配 iOS 50MB 内存限制） ---
+  - RULE-SET,AD,REJECT
+  - RULE-SET,EasyListChina,REJECT
+  - RULE-SET,ProgramAD,REJECT
